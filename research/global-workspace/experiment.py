@@ -12,12 +12,13 @@ class Network:
     def __init__(self, kind: str, seed: int):
         self.kind = kind
         rng = np.random.default_rng(seed)
-        h, w = {"local": (24, 0), "feedforward": (8, 8), "recurrent": (7, 7)}[kind]
+        h, w = {"local": (24, 0), "local_recurrent": (8, 0), "feedforward": (8, 8), "recurrent": (7, 7)}[kind]
         self.p = {}
         def weight(name, shape, fan): self.p[name] = rng.normal(0, 1 / np.sqrt(fan), shape)
         def bias(name, shape): self.p[name] = np.zeros(shape)
         weight("processor", (3, 2, h), 2); bias("processor_bias", (3, h))
-        if kind == "local":
+        if kind in ("local", "local_recurrent"):
+            if kind == "local_recurrent": weight("local_recurrent", (3, h, h), h)
             weight("head", (3, h), h)
         else:
             weight("workspace", (3*h, w), 3*h); bias("workspace_bias", (w,))
@@ -26,6 +27,14 @@ class Network:
         bias("head_bias", (3,))
 
     def forward(self, x):
+        if self.kind == 'local_recurrent':
+            states = []
+            for _ in range(3):
+                drive = np.einsum('bpi,pih->bph', x, self.p['processor']) + self.p['processor_bias']
+                if states: drive += np.einsum('bph,phk->bpk', states[-1], self.p['local_recurrent'])
+                states.append(np.tanh(drive))
+            logits = np.einsum('bph,ph->bp', states[-1], self.p['head']) + self.p['head_bias']
+            return logits, (x, states[-1], states)
         p = np.tanh(np.einsum('bpi,pih->bph', x, self.p['processor']) + self.p['processor_bias'])
         if self.kind == 'local':
             logits = np.einsum('bph,ph->bp', p, self.p['head']) + self.p['head_bias']
@@ -46,6 +55,20 @@ class Network:
         d = (1 / (1 + np.exp(-logits)) - y) / y.size
         grad = {}
         grad['head_bias'] = d.sum(axis=0)
+        if self.kind == 'local_recurrent':
+            grad['head'] = np.einsum('bp,bph->ph', d, p)
+            grad['processor'] = np.zeros_like(self.p['processor'])
+            grad['processor_bias'] = np.zeros_like(self.p['processor_bias'])
+            grad['local_recurrent'] = np.zeros_like(self.p['local_recurrent'])
+            dp = d[:, :, None] * self.p['head'][None, :, :]
+            for t in reversed(range(len(states))):
+                dz = dp * (1 - states[t] ** 2)
+                grad['processor'] += np.einsum('bpi,bph->pih', x, dz)
+                grad['processor_bias'] += dz.sum(axis=0)
+                previous = states[t-1] if t else np.zeros_like(states[t])
+                grad['local_recurrent'] += np.einsum('bph,bpk->phk', previous, dz)
+                dp = np.einsum('bpk,phk->bph', dz, self.p['local_recurrent'])
+            return float(loss), grad
         if self.kind == 'local':
             grad['head'] = np.einsum('bp,bph->ph', d, p)
             dp = d[:, :, None] * self.p['head'][None, :, :]

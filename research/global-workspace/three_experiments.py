@@ -30,16 +30,19 @@ def forward(model, seq):
     processors, states = [], []
     prev = None
     for t in range(seq.shape[1]):
-        p = np.tanh(np.einsum('bpi,pih->bph', seq[:, t], model.p['processor']) + model.p['processor_bias'])
+        drive_local = np.einsum('bpi,pih->bph', seq[:, t], model.p['processor']) + model.p['processor_bias']
+        if model.kind == 'local_recurrent' and processors:
+            drive_local += np.einsum('bph,phk->bpk', processors[-1], model.p['local_recurrent'])
+        p = np.tanh(drive_local)
         processors.append(p)
-        if model.kind != 'local':
+        if model.kind not in ('local', 'local_recurrent'):
             drive = p.reshape(len(seq), -1) @ model.p['workspace'] + model.p['workspace_bias']
             if model.kind == 'recurrent':
                 if prev is None: prev = np.zeros_like(drive)
                 drive = drive + prev @ model.p['recurrent']
             prev = np.tanh(drive)
             states.append(prev)
-    feature = processors[-1][:, 0] if model.kind == 'local' else states[-1]
+    feature = processors[-1][:, 0] if model.kind in ('local', 'local_recurrent') else states[-1]
     logit = feature @ model.p['head'][0] + model.p['head_bias'][0]
     return logit, (processors, states)
 
@@ -50,13 +53,19 @@ def loss_grad(model, seq, y):
     dl = (1/(1+np.exp(-logit)) - y) / len(y)
     g = {k: np.zeros_like(v) for k, v in model.p.items()}
     g['head_bias'][0] = dl.sum()
-    feature = processors[-1][:, 0] if model.kind == 'local' else states[-1]
+    feature = processors[-1][:, 0] if model.kind in ('local', 'local_recurrent') else states[-1]
     g['head'][0] = dl @ feature
-    if model.kind == 'local':
+    if model.kind in ('local', 'local_recurrent'):
         dp = np.zeros_like(processors[-1]); dp[:, 0, :] = dl[:, None] * model.p['head'][0]
-        dz = dp * (1-processors[-1]**2)
-        g['processor'] = np.einsum('bpi,bph->pih', seq[:, -1], dz)
-        g['processor_bias'] = dz.sum(axis=0)
+        steps = range(len(processors)-1, -1, -1) if model.kind == 'local_recurrent' else [len(processors)-1]
+        for t in steps:
+            dz = dp * (1-processors[t]**2)
+            g['processor'] += np.einsum('bpi,bph->pih', seq[:, t], dz)
+            g['processor_bias'] += dz.sum(axis=0)
+            if model.kind == 'local_recurrent':
+                prev = processors[t-1] if t else np.zeros_like(processors[t])
+                g['local_recurrent'] += np.einsum('bph,bpk->phk', prev, dz)
+                dp = np.einsum('bpk,phk->bph', dz, model.p['local_recurrent'])
     else:
         ds = dl[:, None] * model.p['head'][0]
         steps = range(len(states)-1, -1, -1) if model.kind == 'recurrent' else [len(states)-1]

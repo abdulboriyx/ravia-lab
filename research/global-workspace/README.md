@@ -36,3 +36,11 @@ Tests check cross-processor isolation and connectivity, parameter-count similari
 ## Running from a fresh checkout
 
 Create a Python 3.13 virtual environment, install `requirements.txt`, and use that environment's `python` in place of the machine-specific `research/info-access/.venv/bin/python` shown above. The plotting script uses Matplotlib from the active environment; `RAVIA_PLOT_DEPS` is unnecessary when it is installed there.
+
+## Locally recurrent control and independent probes
+
+A later [comparison](IMPROVEMENTS.md) adds a locally recurrent fourth model, linear probes and an exploratory held-out shape–color combination test. Reproduce it with the same Python environment after installing the updated `requirements.txt`:
+
+```sh
+OPENBLAS_NUM_THREADS=1 python research/global-workspace/improvements.py
+```

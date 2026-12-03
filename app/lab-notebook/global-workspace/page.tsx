@@ -22,13 +22,20 @@ export default function GlobalWorkspacePage() {
     <p className="interiorLead">A small experiment in information sharing and memory.</p>
     <div className="interiorRule" />
     <section className={styles.intro}>
-      <p>Three small neural networks compare local processing, a feedforward workspace, and a recurrent workspace. We test simple symbolic shape, color, and delayed-recall tasks, then intervene on the trained recurrent model.</p>
+      <p>Four small neural networks compare local and global information sharing, each with and without recurrence. We test simple symbolic shape, color, and delayed-recall tasks, then intervene on the trained recurrent model.</p>
       <p>These are synthetic demonstrations with deliberately chosen information constraints. They do not establish a biological mechanism or evidence of consciousness.</p>
       <a href="https://github.com/abdulboriyx/ravia-lab/tree/main/research/global-workspace">Explore the code, data and methods</a>
     </section>
+    <section className={styles.results} aria-labelledby="control-title">
+      <p className="eyebrow">New comparison</p><h2 id="control-title">A locally recurrent control</h2>
+      <p>A fourth model maintains separate recurrent states within each processor, without communication between them. On the simple delayed-recall task, both recurrent models reached 100% accuracy across three initializations; the two feedforward models scored 49.7%. On shape–color integration, the shared-workspace models scored 100%, and the two local models scored 52.3%.</p>
+      <p>Separate linear decoders recovered shape from the local recurrent shape processor and the global recurrent workspace at the final blank step. This measures predictability by these probes, not all available information.</p>
+      <p>In a separate symbolic test, four shape–color combinations were held out from training and validation. The global models scored 100% and the local models 0% on that particular split. The held-out split reversed shape-only correlations, so this is a narrow exploratory result, not a general measure of flexible reasoning.</p>
+      <p><a href="https://github.com/abdulboriyx/ravia-lab/blob/main/research/global-workspace/IMPROVEMENTS.md">Read the protocol and full results</a></p>
+    </section>
     <section className={styles.results} aria-labelledby="results-title">
       <p className="eyebrow">Measurements</p><h2 id="results-title">Experiments &amp; interventions</h2>
-      <p>The three models have 290–299 parameters and were trained on the same splits and schedule. The figures use three model initializations and a shared, previously inspected test set.</p>
+      <p>The original three models and the new local recurrent control have 290–299 parameters and use the same training schedule. The figures below show the original three-model experiments with three initializations and a shared, previously inspected test set.</p>
       {figures.map((figure) => <figure className={styles.figure} key={figure.file}>
         <h3>{figure.title}</h3>
         <Image src={`/research/global-workspace/${figure.file}`} alt={figure.alt} width={1660} height={1000} sizes="(max-width: 800px) 90vw, 1000px" />
