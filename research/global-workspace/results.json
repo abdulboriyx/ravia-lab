@@ -1,0 +1,78 @@
+{
+  "task": "synthetic cross-processor sign classification; three binary outputs",
+  "data_seeds": {
+    "train": 100,
+    "validation": 200,
+    "test": 300
+  },
+  "split_sizes": {
+    "train": 2048,
+    "validation": 512,
+    "test": 2048
+  },
+  "training": {
+    "epochs": 25,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "model_seeds": [
+      11,
+      22,
+      33
+    ]
+  },
+  "recurrent_steps": 3,
+  "results": {
+    "11": {
+      "local": {
+        "parameters": 291,
+        "validation_accuracy": 0.7467447916666666,
+        "test_accuracy": 0.75439453125
+      },
+      "feedforward": {
+        "parameters": 299,
+        "validation_accuracy": 0.9830729166666666,
+        "test_accuracy": 0.9825846354166666
+      },
+      "recurrent": {
+        "parameters": 290,
+        "validation_accuracy": 0.9850260416666666,
+        "test_accuracy": 0.9903971354166666
+      }
+    },
+    "22": {
+      "local": {
+        "parameters": 291,
+        "validation_accuracy": 0.7473958333333334,
+        "test_accuracy": 0.7568359375
+      },
+      "feedforward": {
+        "parameters": 299,
+        "validation_accuracy": 0.986328125,
+        "test_accuracy": 0.9827473958333334
+      },
+      "recurrent": {
+        "parameters": 290,
+        "validation_accuracy": 0.9895833333333334,
+        "test_accuracy": 0.9881184895833334
+      }
+    },
+    "33": {
+      "local": {
+        "parameters": 291,
+        "validation_accuracy": 0.744140625,
+        "test_accuracy": 0.7566731770833334
+      },
+      "feedforward": {
+        "parameters": 299,
+        "validation_accuracy": 0.9837239583333334,
+        "test_accuracy": 0.9884440104166666
+      },
+      "recurrent": {
+        "parameters": 290,
+        "validation_accuracy": 0.9837239583333334,
+        "test_accuracy": 0.9822591145833334
+      }
+    }
+  }
+}

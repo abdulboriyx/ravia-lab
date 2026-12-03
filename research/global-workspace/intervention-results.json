@@ -1,0 +1,194 @@
+{
+  "scope": "Exploratory, post-hoc paired intervention on previously inspected held-out data. No retraining during interventions.",
+  "training": {
+    "epochs": 25,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "model_seeds": [
+      11,
+      22,
+      33
+    ],
+    "train_data_seed": 101
+  },
+  "evaluation": {
+    "test_data_seed": 301,
+    "examples": 2048,
+    "output": "first binary output"
+  },
+  "definitions": {
+    "disable_broadcast": "zero all workspace-to-output head weights; output biases retained",
+    "disable_recurrence": "zero recurrent state-to-state matrix; input-to-workspace and workspace-to-output unchanged"
+  },
+  "results": {
+    "shape": {
+      "11": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "900097b00e58c4ab43d4d130bdea17a5f571e487320643fc481cc212dcca34b1",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "900097b00e58c4ab43d4d130bdea17a5f571e487320643fc481cc212dcca34b1"
+          },
+          "disable_recurrence": {
+            "accuracy": 1.0,
+            "change_percentage_points": 0.0,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "900097b00e58c4ab43d4d130bdea17a5f571e487320643fc481cc212dcca34b1"
+          }
+        }
+      },
+      "22": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "bfa3d1e876831fdcddc67784d5850b7a7a3b22a0306240fb6efdad641d7dc492",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "bfa3d1e876831fdcddc67784d5850b7a7a3b22a0306240fb6efdad641d7dc492"
+          },
+          "disable_recurrence": {
+            "accuracy": 1.0,
+            "change_percentage_points": 0.0,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "bfa3d1e876831fdcddc67784d5850b7a7a3b22a0306240fb6efdad641d7dc492"
+          }
+        }
+      },
+      "33": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "e02d62f8474a95c73af216ba0011e857fe4a17627687360f4fe4a7341b3b243b",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "e02d62f8474a95c73af216ba0011e857fe4a17627687360f4fe4a7341b3b243b"
+          },
+          "disable_recurrence": {
+            "accuracy": 1.0,
+            "change_percentage_points": 0.0,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "e02d62f8474a95c73af216ba0011e857fe4a17627687360f4fe4a7341b3b243b"
+          }
+        }
+      }
+    },
+    "integration": {
+      "11": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "5279f264d58375f65d2b7b7f193211fdca35c341823672991cb04b4e2197b4af",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4765625,
+            "change_percentage_points": -52.34375,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "5279f264d58375f65d2b7b7f193211fdca35c341823672991cb04b4e2197b4af"
+          },
+          "disable_recurrence": {
+            "accuracy": 0.4765625,
+            "change_percentage_points": -52.34375,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "5279f264d58375f65d2b7b7f193211fdca35c341823672991cb04b4e2197b4af"
+          }
+        }
+      },
+      "22": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "f278297f6272da7b5239ec8aa03726abd14bc6d37d56e2026f982637c9c25c79",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4765625,
+            "change_percentage_points": -52.34375,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "f278297f6272da7b5239ec8aa03726abd14bc6d37d56e2026f982637c9c25c79"
+          },
+          "disable_recurrence": {
+            "accuracy": 0.865234375,
+            "change_percentage_points": -13.4765625,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "f278297f6272da7b5239ec8aa03726abd14bc6d37d56e2026f982637c9c25c79"
+          }
+        }
+      },
+      "33": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "4380f2428f4fb018c9afe86a5e8f1a2bb9766bd5f88980076753c461bcffddaf",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4765625,
+            "change_percentage_points": -52.34375,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "4380f2428f4fb018c9afe86a5e8f1a2bb9766bd5f88980076753c461bcffddaf"
+          },
+          "disable_recurrence": {
+            "accuracy": 0.482421875,
+            "change_percentage_points": -51.7578125,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "4380f2428f4fb018c9afe86a5e8f1a2bb9766bd5f88980076753c461bcffddaf"
+          }
+        }
+      }
+    },
+    "delayed_recall": {
+      "11": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "a34885d85b9dba48e6c5bea1ef9a8a6fab0c21947c94fbdff41d872d4b0d67e9",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "a34885d85b9dba48e6c5bea1ef9a8a6fab0c21947c94fbdff41d872d4b0d67e9"
+          },
+          "disable_recurrence": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "a34885d85b9dba48e6c5bea1ef9a8a6fab0c21947c94fbdff41d872d4b0d67e9"
+          }
+        }
+      },
+      "22": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "583b77c0bbd8e45d3f02a8484ff6bcf2e72aa26e251ef958125a763fe5216c68",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "583b77c0bbd8e45d3f02a8484ff6bcf2e72aa26e251ef958125a763fe5216c68"
+          },
+          "disable_recurrence": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "583b77c0bbd8e45d3f02a8484ff6bcf2e72aa26e251ef958125a763fe5216c68"
+          }
+        }
+      },
+      "33": {
+        "intact_accuracy": 1.0,
+        "weights_sha256": "685e34112ad158eaabffa74e0bd9ec30e47e7ce8e8a10b6888fe3eb25b26dfb4",
+        "interventions": {
+          "disable_broadcast": {
+            "accuracy": 0.4970703125,
+            "change_percentage_points": -50.29296875,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "685e34112ad158eaabffa74e0bd9ec30e47e7ce8e8a10b6888fe3eb25b26dfb4"
+          },
+          "disable_recurrence": {
+            "accuracy": 0.5029296875,
+            "change_percentage_points": -49.70703125,
+            "restored_accuracy": 1.0,
+            "restored_weights_sha256": "685e34112ad158eaabffa74e0bd9ec30e47e7ce8e8a10b6888fe3eb25b26dfb4"
+          }
+        }
+      }
+    }
+  }
+}

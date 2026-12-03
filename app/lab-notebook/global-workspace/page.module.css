@@ -1,0 +1,12 @@
+.page { max-width: 1400px; }
+.intro, .results { max-width: 960px; }
+.intro { color: var(--ink-soft); font-size: 1.15rem; line-height: 1.7; }
+.intro a { color: var(--accent); text-underline-offset: .2em; }
+.results { margin-top: 5rem; }
+.results h2 { font-size: clamp(2rem, 4vw, 3.25rem); font-weight: 400; margin: .5rem 0 1rem; }
+.results > p:not(.eyebrow) { color: var(--ink-soft); line-height: 1.65; max-width: 730px; }
+.figure { margin: 3.5rem 0; }
+.figure h3 { font-size: 1.4rem; font-weight: 500; margin: 0 0 1rem; }
+.figure img { width: 100%; height: auto; display: block; border: 1px solid var(--rule); background: white; }
+.figure figcaption { color: var(--ink-soft); margin-top: .85rem; line-height: 1.55; max-width: 760px; }
+.note { border-left: 3px solid var(--accent); padding-left: 1rem; }

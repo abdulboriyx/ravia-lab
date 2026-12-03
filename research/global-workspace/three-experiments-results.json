@@ -1,0 +1,195 @@
+{
+  "stimuli": "symbolic one-hot shape (circle/square), color (red/blue), number (0/1); not rendered images",
+  "data_seeds": {
+    "train": 101,
+    "validation": 201,
+    "test": 301
+  },
+  "split_sizes": {
+    "train": 2048,
+    "validation": 512,
+    "test": 2048
+  },
+  "training": {
+    "epochs": 25,
+    "batch_size": 128,
+    "optimizer": "Adam",
+    "learning_rate": 0.003,
+    "model_seeds": [
+      11,
+      22,
+      33
+    ]
+  },
+  "timing": "3 steps; first two tasks repeat stimulus each step; delayed recall uses stimulus then two blank steps; score output 1 at final step",
+  "results": {
+    "shape": {
+      "test_positive_rate": 0.5029296875,
+      "runs": {
+        "11": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        },
+        "22": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        },
+        "33": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "integration": {
+      "test_positive_rate": 0.5234375,
+      "runs": {
+        "11": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 0.548828125,
+            "test_accuracy": 0.5234375
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        },
+        "22": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 0.548828125,
+            "test_accuracy": 0.5234375
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        },
+        "33": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 0.548828125,
+            "test_accuracy": 0.5234375
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        }
+      }
+    },
+    "delayed_recall": {
+      "test_positive_rate": 0.5029296875,
+      "runs": {
+        "11": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 0.52734375,
+            "test_accuracy": 0.4970703125
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 0.52734375,
+            "test_accuracy": 0.4970703125
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        },
+        "22": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 0.52734375,
+            "test_accuracy": 0.4970703125
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 0.52734375,
+            "test_accuracy": 0.4970703125
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        },
+        "33": {
+          "local": {
+            "parameters": 291,
+            "validation_accuracy": 0.52734375,
+            "test_accuracy": 0.4970703125
+          },
+          "feedforward": {
+            "parameters": 299,
+            "validation_accuracy": 0.52734375,
+            "test_accuracy": 0.4970703125
+          },
+          "recurrent": {
+            "parameters": 290,
+            "validation_accuracy": 1.0,
+            "test_accuracy": 1.0
+          }
+        }
+      }
+    }
+  }
+}
