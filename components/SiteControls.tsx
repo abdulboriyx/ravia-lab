@@ -7,6 +7,7 @@ const destinations = [
   { title: "Home", href: "/", detail: "Exploring minds, intelligence, and computation" },
   { title: "About", href: "/about", detail: "Mission and interests" },
   { title: "Research", href: "/research", detail: "Questions and ongoing investigations" },
+  { title: "Info-access", href: "/info-inaccess", detail: "Memory, information access, and research progress" },
   { title: "Publications", href: "/publications", detail: "Essays and reports" },
   { title: "Projects", href: "/projects", detail: "Models and experiments" },
   { title: "Lab Notebook", href: "/lab-notebook", detail: "Notes from the process" },

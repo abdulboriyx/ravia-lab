@@ -46,10 +46,9 @@ export default function RootLayout({
           </Link>
           <nav className="raviaNav" aria-label="Primary navigation">
             <Link href="/">Home</Link>
-            <Link href="/timeline">TimeLine</Link>
-            <Link href="/wild-world">Wild World</Link>
             <Link href="/about">About</Link>
             <Link href="/research">Research</Link>
+            <Link href="/info-inaccess">Info-access</Link>
             <Link href="/publications">Publications</Link>
             <Link href="/projects">Projects</Link>
             <Link href="/lab-notebook">Lab Notebook</Link>
