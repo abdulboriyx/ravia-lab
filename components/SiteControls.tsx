@@ -11,6 +11,7 @@ const destinations = [
   { title: "Publications", href: "/publications", detail: "Essays and reports" },
   { title: "Projects", href: "/projects", detail: "Models and experiments" },
   { title: "Lab Notebook", href: "/lab-notebook", detail: "Notes from the process" },
+  { title: "Global Workspace", href: "/lab-notebook/global-workspace", detail: "Lab Notebook research notes" },
   { title: "CV", href: "/cv", detail: "Background and methods" }
 ];
 
